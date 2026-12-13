@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohammed Chakvan — Developer & Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +82,9 @@ footer{display:grid;grid-template-columns:1fr 40% auto;align-items:center;height
 footer{grid-template-columns:1fr;height:auto;padding:24px 20px;gap:16px;text-align:center}.mid,.so{border:0;padding:0;justify-content:center}}
 @media(max-width:860px){.ku .hc{padding:0 22px}.ku h1{font-size:clamp(36px,10.5vw,50px);line-height:1.35}.ku h2{font-size:30px;flex-wrap:wrap;gap:8px}.ku h2::after{display:none}.ku .sub{font-size:17px}.ku .lab{font-size:15px}.ph{height:min(104vw,430px)!important}.hc{margin-top:-96px!important}}
 @media(min-width:861px){.ku .hc{max-width:calc(50% + 40px);text-align:left}.ku .hc .sub,.ku .hc .btns,.ku .hc .live{justify-content:flex-end}.ku .hc .sub::before{order:1}}
+@media(min-width:861px){.ku .sec{direction:ltr;text-align:left}.ku .sec [data-t]:not(h2),.ku .sec .tx p,.ku .sec .tx em{direction:rtl}.ku .lg::after{left:auto;right:0}.ku .tx{padding:0 0 0 24px}.lv{direction:ltr;text-align:left}.lv .lab,.lv .lv-t{direction:rtl;text-align:left}.lv>div:not(.lab):not(.lv-i){direction:rtl;text-align:right}}
+.ku footer [data-t]{unicode-bidi:plaintext;padding-inline:14px}
+@media(min-width:861px){.ku .tx{min-width:0;padding-right:14px}.ku .card em{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -176,7 +181,7 @@ e.onclick=fin;setTimeout(fin,3800)})();</script>
 /* ===== Social links: edit here (leave youtube empty until you have the link) ===== */
 const SOC={tiktok:"https://www.tiktok.com/@18.h4mk0",instagram:"https://www.instagram.com/1.h4mk.o/",youtube:"",mail:"mailto:mhamadduski870@gmail.com"};
 document.querySelectorAll('[data-s]').forEach(a=>{const u=SOC[a.dataset.s];a.href=u||'#connect';if(u&&u.indexOf('mailto')<0){a.target='_blank';a.rel='noopener'}});
-const KU={"na":"دەربارێ من","ne":"شارەزایی","nw":"کارێن هەلبژارتی","nc":"پەیوەندی","talk":"دا باخڤین","chip":"ئامادەمە بۆ پڕۆژەیان","h1":"چێکرنا <span class=\"gold\">ئەزموونێن<br>دیجیتاڵی.</span>","sub":"محەمەد چاکڤان — پەرەپێدەر و دیزاینەر","ex":"کارێن من ببینە","gt":"پەیوەندیێ ب من بکە","sc":"بەرەڤ خوارێ بکێشە","sd":"پەرەپێدەر","sg":"دیزاینەر","si":"هزر","sl":"فێربوون","hw":"کارێن <span class=\"gold\">هەلبژارتی</span>","pz":"براندەکێ مۆدێرن ب ناسنامەیەکا تایبەت.","ps":"براندەکێ ستایلدار بۆ ناڤەرۆکا دیجیتاڵی.","pp":"مالپەرەکێ کەسی بۆ نیشاندانا کارێن من.","vp":"دیتنا پڕۆژەی","ha":"دەربارێ <span class=\"gold\">من</span>","ab":"مێشکێ پەرەپێدەرەکی، دلێ دیزاینەرەکی. حەز دکەم تشتەکێ چێکەم کو نە بتنێ کار بکەت، بەلکو جوان ژی بیت. ژ بۆتێن دیسکۆردێ و سیستەمان هەتا مالپەر و دیزاینا ڤیژوەل، من حەز ژێ هەیە هزرەکێ بکەمە تشتەکێ راستەقینە.","he":"شارەزاییێن <span class=\"gold\">من</span>","t1":"پەرەپێدان","t2":"بۆتێن دیسکۆردێ","zg":"ZERO GAME ببینە","t3":"دیزاینا UI","t4":"دیزاینا وێبێ","vd":"هویرکاری","t5":"دیزاینا گرافیکێ","t6":"سیستەمێن داهێنەر","ch":"تە هزرەک هەیە؟<br><span class=\"gold\">دا بکەینە تشتەکێ جوان.</span>","cp":"بێژە من کا چ د مێشکێ تە دا هەیە، دێ پێکڤە چێکەین.","sp":"دەستپێکرنا پڕۆژەی","cm":"تەلەفۆنێ بۆ من بکە","fc":"© 2026 محەمەد چاکڤان. هەمی ماف دپاراستینە.","fm":"خەون • دیزاین • پەرەپێدان"};
+const KU={"na":"دەربارێ من","ne":"شارەزایی","nw":"کارێن هەلبژارتی","nc":"پەیوەندی","talk":"دا باخڤین","chip":"ئامادەمە بۆ پڕۆژەیان","h1":"چێکرنا <span class=\"gold\">ئەزموونێن<br>دیجیتاڵی.</span>","sub":"محەمەد چاکڤان — پەرەپێدەر و دیزاینەر","ex":"کارێن من ببینە","gt":"پەیوەندیێ ب من بکە","sc":"بەرەڤ خوارێ بکێشە","sd":"پەرەپێدەر","sg":"دیزاینەر","si":"هزر","sl":"فێربوون","hw":"<span dir=\"rtl\">کارێن <span class=\"gold\">هەلبژارتی</span></span>","pz":"براندەکێ مۆدێرن ب ناسنامەیەکا تایبەت.","ps":"براندەکێ ستایلدار بۆ ناڤەرۆکا دیجیتاڵی.","pp":"مالپەرەکێ کەسی بۆ نیشاندانا کارێن من.","vp":"دیتنا پڕۆژەی","ha":"<span dir=\"rtl\">دەربارێ <span class=\"gold\">من</span></span>","ab":"مێشکێ پەرەپێدەرەکی، دلێ دیزاینەرەکی. حەز دکەم تشتەکێ چێکەم کو نە بتنێ کار بکەت، بەلکو جوان ژی بیت. ژ بۆتێن دیسکۆردێ و سیستەمان هەتا مالپەر و دیزاینا ڤیژوەل، من حەز ژێ هەیە هزرەکێ بکەمە تشتەکێ راستەقینە.","he":"<span dir=\"rtl\">شارەزاییێن <span class=\"gold\">من</span></span>","t1":"پەرەپێدان","t2":"بۆتێن دیسکۆردێ","zg":"ZERO GAME ببینە","t3":"دیزاینا UI","t4":"دیزاینا وێبێ","vd":"هویرکاری","t5":"دیزاینا گرافیکێ","t6":"سیستەمێن داهێنەر","ch":"تە هزرەک هەیە؟<br><span class=\"gold\">دا بکەینە تشتەکێ جوان.</span>","cp":"بێژە من کا چ د مێشکێ تە دا هەیە، دێ پێکڤە چێکەین.","sp":"دەستپێکرنا پڕۆژەی","cm":"تەلەفۆنێ بۆ من بکە","fc":"© 2026 محەمەد چاکڤان. هەمی ماف دپاراستینە.","fm":"خەون • دیزاین • پەرەپێدان"};
 const BT={"Visit website":"سەرەدانا مالپەری","Add bot to server":"بۆتی زێدە بکە","Start a project":"دەستپێکرنا پڕۆژەی"};
 const isKu=()=>document.body.classList.contains('ku');
 function setLang(l){document.documentElement.lang=l==='ku'?'ckb':'en';document.body.classList.toggle('ku',l==='ku');
