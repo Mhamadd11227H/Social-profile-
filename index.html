@@ -79,6 +79,7 @@ footer{display:grid;grid-template-columns:1fr 40% auto;align-items:center;height
 .tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px;font-size:17px;gap:10px}.tile .i{font-size:22px}.about{font-size:16px}.ct{padding:34px 16px}.ct h3{font-size:30px}.ct .btn{flex:1 1 100%}.ct .btns{flex-wrap:wrap}.lv-s{grid-template-columns:1fr}.lv h2{font-size:28px}.cover{height:140px}.cover h3{font-size:28px}
 footer{grid-template-columns:1fr;height:auto;padding:24px 20px;gap:16px;text-align:center}.mid,.so{border:0;padding:0;justify-content:center}}
 @media(max-width:860px){.ku .hc{padding:0 22px}.ku h1{font-size:clamp(36px,10.5vw,50px);line-height:1.35}.ku h2{font-size:30px;flex-wrap:wrap;gap:8px}.ku h2::after{display:none}.ku .sub{font-size:17px}.ku .lab{font-size:15px}.ph{height:min(104vw,430px)!important}.hc{margin-top:-96px!important}}
+@media(min-width:861px){.ku .hc{max-width:calc(50% + 40px);text-align:left}.ku .hc .sub,.ku .hc .btns,.ku .hc .live{justify-content:flex-end}.ku .hc .sub::before{order:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -87,7 +88,7 @@ footer{grid-template-columns:1fr;height:auto;padding:24px 20px;gap:16px;text-ali
 <script>(function(){var d=document.documentElement,e=document.getElementById('intro'),done=0;
 function off(){e.remove();d.classList.remove('io')}
 try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){off();return}
-if(localStorage.getItem('lang')==='ku'){document.getElementById('itx').textContent='پەرەپێدەر و دیزاینەر';d.classList.add('ku')}}catch(x){}
+if(localStorage.getItem('lang')!=='en'){document.getElementById('itx').textContent='پەرەپێدەر و دیزاینەر';d.classList.add('ku')}}catch(x){}
 d.classList.add('io');
 function fin(){if(done)return;done=1;try{sessionStorage.setItem('intro','1')}catch(x){}d.classList.remove('io');e.classList.add('out');setTimeout(function(){e.remove()},1300)}
 e.onclick=fin;setTimeout(fin,3800)})();</script>
@@ -182,7 +183,8 @@ function setLang(l){document.documentElement.lang=l==='ku'?'ckb':'en';document.b
  document.querySelectorAll('[data-t]').forEach(e=>{if(e._en==null)e._en=e.innerHTML;e.innerHTML=l==='ku'?KU[e.dataset.t]:e._en});
  document.getElementById('lg').textContent=l==='ku'?'English':'کوردی';try{localStorage.setItem('lang',l)}catch(e){}}
 document.getElementById('lg').onclick=()=>setLang(isKu()?'en':'ku');
-try{if(localStorage.getItem('lang')==='ku')setLang('ku')}catch(e){}
+let sl=null;try{sl=localStorage.getItem('lang')}catch(e){}
+if(sl!=='en')setLang('ku');
 /* ===== Projects ===== */
 const ico=n=>'<svg class="i"><use href="#'+n+'"/></svg>';
 const PR={
